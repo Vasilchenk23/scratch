@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>CipherCasino — Scratch & Win</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #030712;
+        --card: #080f26;
+        --card2: #05091a;
+        --gold: #ffb300;
+        --gold-l: #ffd54f;
+        --gold-ll: #ffe082;
+        --gold-d: #a16800;
+        --violet: #9c27b0;
+        --violet-l: #ce93d8;
+        --violet-d: #6a1b9a;
+        --electric: #7c4dff;
+        --electric-l: #b388ff;
+        --cyan: #00e5ff;
+        --teal: #00897b;
+        --text: #f0f0f8;
+        --text2: rgba(240, 240, 248, 0.48);
+        --text3: rgba(240, 240, 248, 0.22);
+        --cell-bg: rgba(255, 255, 255, 0.025);
+        --cell-b: rgba(255, 255, 255, 0.06);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Outfit", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+
+      /* ══ AMB ══ */
+      .amb {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        will-change: transform;
+      }
+      .orb.o1 {
+        width: 55vmax;
+        height: 55vmax;
+        background: conic-gradient(
+          from 0deg,
+          var(--violet-d),
+          var(--electric),
+          var(--violet-d)
+        );
+        top: -25%;
+        left: -20%;
+        opacity: 0.09;
+        animation: oa 24s ease-in-out infinite alternate;
+      }
+      .orb.o2 {
+        width: 40vmax;
+        height: 40vmax;
+        background: conic-gradient(
+          from 140deg,
+          var(--gold-d),
+          var(--violet),
+          var(--gold-d)
+        );
+        bottom: -18%;
+        right: -14%;
+        opacity: 0.07;
+        animation: ob 28s ease-in-out infinite alternate;
+      }
+      .orb.o3 {
+        width: 22vmax;
+        height: 22vmax;
+        background: radial-gradient(circle, var(--gold), transparent 70%);
+        top: 50%;
+        left: 50%;
+        opacity: 0.04;
+        animation: oc 16s ease-in-out infinite alternate;
+      }
+      @keyframes oa {
+        to {
+          transform: translate(12vw, 10vh) rotate(60deg);
+        }
+      }
+      @keyframes ob {
+        to {
+          transform: translate(-9vw, -7vh) rotate(-45deg);
+        }
+      }
+      @keyframes oc {
+        0% {
+          transform: translateX(-50%) scale(1);
+        }
+        100% {
+          transform: translateX(-30%) scale(1.5);
+        }
+      }
+      .noise {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.018;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 128px;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0 14px 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ══ HDR ══ */
+      .hdr {
+        padding: 24px 0 8px;
+        text-align: center;
+        width: 100%;
+        opacity: 0;
+        animation: si 0.7s 0.1s forwards;
+        transform: translateY(-14px);
+      }
+      @keyframes si {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .b-gem {
+        width: 30px;
+        height: 30px;
+        position: relative;
+        background: linear-gradient(135deg, var(--gold), var(--violet));
+        clip-path: polygon(
+          50% 0%,
+          85% 20%,
+          100% 50%,
+          85% 80%,
+          50% 100%,
+          15% 80%,
+          0% 50%,
+          15% 20%
+        );
+        animation: gp 4s ease-in-out infinite;
+      }
+      .b-gem::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        background: var(--bg);
+        clip-path: polygon(
+          50% 0%,
+          85% 20%,
+          100% 50%,
+          85% 80%,
+          50% 100%,
+          15% 80%,
+          0% 50%,
+          15% 20%
+        );
+      }
+      @keyframes gp {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.3));
+        }
+        50% {
+          filter: drop-shadow(0 0 18px rgba(156, 39, 176, 0.4));
+        }
+      }
+      .b-txt {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+      .b-txt .w {
+        color: var(--text);
+      }
+      .b-txt .a {
+        color: var(--gold);
+      }
+      .liv {
+        font-size: 7px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #f44336, #c62828);
+        color: #fff;
+        letter-spacing: 1.2px;
+        animation: lp 2s ease-in-out infinite;
+      }
+      @keyframes lp {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.45;
+        }
+      }
+
+      .ofl {
+        padding: 8px 0 2px;
+        opacity: 0;
+        animation: si 0.7s 0.2s forwards;
+        transform: translateY(-10px);
+      }
+      .ofl p {
+        font-family: "JetBrains Mono";
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 4px;
+        color: var(--gold);
+        opacity: 0.6;
+      }
+
+      /* ══ HERO ══ */
+      .hero {
+        text-align: center;
+        padding: 12px 0 8px;
+        opacity: 0;
+        animation: si 0.7s 0.3s forwards;
+        transform: translateY(16px);
+      }
+      .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+      .hero h1 .ln {
+        display: block;
+      }
+      .hero h1 .gv {
+        background: linear-gradient(135deg, var(--violet-l), var(--electric-l));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero h1 .gg {
+        position: relative;
+        background: linear-gradient(135deg, var(--gold-ll), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero h1 .gg::after {
+        content: attr(data-t);
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: inherit;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: blur(20px);
+        opacity: 0.35;
+        z-index: -1;
+      }
+      .hero-sub {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--text2);
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .hero-sub b {
+        font-weight: 700;
+      }
+      .hero-sub .hg {
+        color: var(--gold);
+      }
+      .hero-sub .hv {
+        color: var(--violet-l);
+      }
+
+      .instr {
+        margin: 6px 0 14px;
+        padding: 8px 20px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 179, 0, 0.1);
+        background: rgba(255, 179, 0, 0.03);
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--gold);
+        letter-spacing: 0.6px;
+        opacity: 0.8;
+        opacity: 0;
+        animation: si 0.7s 0.45s forwards;
+        transform: translateY(10px);
+      }
+
+      /* ══════════════════════════════════
+   ████ SCRATCH CARD ████
+   ══════════════════════════════════ */
+      .card-shell {
+        width: 100%;
+        position: relative;
+        padding: 2px;
+        border-radius: 20px;
+        background: conic-gradient(
+          from var(--ba, 0deg),
+          var(--gold-d),
+          var(--violet-d),
+          var(--gold),
+          var(--electric),
+          var(--gold-d)
+        );
+        opacity: 0;
+        animation:
+          si 0.8s 0.55s forwards,
+          bs 6s linear infinite;
+        transform: translateY(20px);
+      }
+      @property --ba {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @keyframes bs {
+        to {
+          --ba: 360deg;
+        }
+      }
+
+      /* Inner shadow for depth */
+      .card-shell::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: 18px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .card {
+        background: linear-gradient(178deg, #0c1430 0%, #060a1c 100%);
+        border-radius: 18px;
+        padding: 16px 25px 12px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Subtle diamond pattern */
+      .card-pat {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: 18px;
+        overflow: hidden;
+        opacity: 0.012;
+        background-image:
+          linear-gradient(45deg, rgba(255, 255, 255, 0.8) 25%, transparent 25%),
+          linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.8) 25%,
+            transparent 25%
+          ),
+          linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.8) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.8) 75%);
+        background-size: 20px 20px;
+        background-position:
+          0 0,
+          0 10px,
+          10px -10px,
+          -10px 0;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 15%;
+        right: 15%;
+        height: 1px;
+        z-index: 3;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 179, 0, 0.2),
+          transparent
+        );
+      }
+
+      .ct {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1px;
+        position: relative;
+        z-index: 1;
+      }
+      .ct-brand {
+        font-family: "JetBrains Mono";
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--text);
+      }
+      .ct-sn {
+        font-family: "JetBrains Mono";
+        font-size: 7.5px;
+        color: var(--text3);
+        letter-spacing: 1px;
+        margin-top: 3px;
+      }
+      .ct-plab {
+        font-family: "JetBrains Mono";
+        font-size: 7px;
+        letter-spacing: 2px;
+        color: var(--text3);
+        text-align: right;
+        text-transform: uppercase;
+      }
+      .ct-pval {
+        font-size: 28px;
+        font-weight: 900;
+        text-align: right;
+        line-height: 1;
+        background: linear-gradient(
+          135deg,
+          var(--gold-ll),
+          var(--gold),
+          var(--gold-d)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 12px rgba(255, 179, 0, 0.1));
+      }
+
+      .card-rule {
+        text-align: center;
+        font-family: "JetBrains Mono";
+        font-size: 7.5px;
+        letter-spacing: 2.5px;
+        color: var(--text3);
+        margin: 6px 0 10px;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ══ GRID ══ */
+      .ga {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 10px;
+      }
+
+      /* Row container */
+      .rw {
+        position: relative;
+        margin-bottom: 6px;
+      }
+      .rw:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Row header */
+      .rw-hdr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 5px;
+      }
+      .rw-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .rw:nth-child(1) .rw-dot {
+        background: var(--gold);
+        box-shadow: 0 0 6px rgba(255, 179, 0, 0.3);
+      }
+      .rw:nth-child(2) .rw-dot {
+        background: var(--violet-l);
+        box-shadow: 0 0 6px rgba(156, 39, 176, 0.3);
+      }
+      .rw:nth-child(3) .rw-dot {
+        background: var(--electric-l);
+        box-shadow: 0 0 6px rgba(124, 77, 255, 0.3);
+      }
+      .rw-line {
+        flex: 1;
+        height: 1px;
+        opacity: 0.08;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.5),
+          transparent
+        );
+      }
+      .rw-lab {
+        font-family: "JetBrains Mono";
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+      }
+      .rw:nth-child(1) .rw-lab {
+        color: var(--gold);
+        opacity: 0.5;
+      }
+      .rw:nth-child(2) .rw-lab {
+        color: var(--violet-l);
+        opacity: 0.5;
+      }
+      .rw:nth-child(3) .rw-lab {
+        color: var(--electric-l);
+        opacity: 0.5;
+      }
+
+      .rw-cells {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        position: relative;
+      }
+
+      /* Win beam — sits inside .rw-cells */
+      .win-beam {
+        position: absolute;
+        left: -4px;
+        right: -4px;
+        top: 50%;
+        height: 4px;
+        transform: translateY(-50%);
+        z-index: 8;
+        border-radius: 2px;
+        opacity: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--gold-ll) 15%,
+          var(--gold) 50%,
+          var(--gold-ll) 85%,
+          transparent 100%
+        );
+        box-shadow:
+          0 0 16px rgba(255, 179, 0, 0.5),
+          0 0 40px rgba(255, 179, 0, 0.2);
+        filter: blur(0.5px);
+      }
+      .win-beam.show {
+        animation:
+          beamIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+          beamPulse 2s ease-in-out 0.6s infinite;
+      }
+      @keyframes beamIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-50%) scaleX(0);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(-50%) scaleX(1);
+        }
+      }
+      @keyframes beamPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 16px rgba(255, 179, 0, 0.4),
+            0 0 40px rgba(255, 179, 0, 0.15);
+          opacity: 0.9;
+        }
+        50% {
+          box-shadow:
+            0 0 24px rgba(255, 179, 0, 0.6),
+            0 0 60px rgba(255, 179, 0, 0.25);
+          opacity: 1;
+        }
+      }
+
+      /* ══ CELL ══ */
+      .cell {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .cell-sym {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font-size: clamp(26px, 7.5vw, 36px);
+        border-radius: 12px;
+        opacity: 0;
+        transition: opacity 0.01s;
+        background: var(--cell-bg);
+        border: 1px solid var(--cell-b);
+      }
+      .cell-sym .sl {
+        font-family: "JetBrains Mono";
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        color: var(--text3);
+      }
+
+      .cell.rev .cell-sym {
+        opacity: 1;
+        animation: sr 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      @keyframes sr {
+        0% {
+          transform: scale(0) rotateY(180deg);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1) rotateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Jackpot cell */
+      .cell.rev.jp .cell-sym {
+        border-color: rgba(255, 179, 0, 0.2);
+        background: radial-gradient(
+          circle at 50% 40%,
+          rgba(255, 179, 0, 0.1),
+          rgba(255, 179, 0, 0.02) 70%
+        );
+        box-shadow: 0 0 20px rgba(255, 179, 0, 0.06);
+      }
+      .cell.rev.jp .sl {
+        color: var(--gold);
+        opacity: 0.7;
+      }
+
+      /* Canvas */
+      .cell canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        z-index: 2;
+        touch-action: none;
+      }
+
+      /* Shimmer */
+      .cell .shm {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .cell .shm::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -140%;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient(
+          105deg,
+          transparent 28%,
+          rgba(255, 255, 255, 0.05) 44%,
+          rgba(255, 255, 255, 0.12) 50%,
+          rgba(255, 255, 255, 0.05) 56%,
+          transparent 72%
+        );
+        animation: shm 6s ease-in-out infinite;
+      }
+      @keyframes shm {
+        0% {
+          left: -140%;
+        }
+        40% {
+          left: 180%;
+        }
+        100% {
+          left: 180%;
+        }
+      }
+      .cell.rev .shm {
+        display: none;
+      }
+
+      /* Label */
+      .cell .lb {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        font-family: "JetBrains Mono";
+        color: rgba(50, 55, 75, 0.38);
+        transition: opacity 0.2s;
+      }
+      .cell .lb .lm {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .cell .lb .ls {
+        font-size: 6px;
+        letter-spacing: 3px;
+        margin-top: 2px;
+      }
+      .cell.rev .lb,
+      .cell.scr .lb {
+        opacity: 0;
+      }
+
+      /* ══ JP BURST ══ */
+      .jp-burst {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .jp-spark {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 4px var(--gold);
+        opacity: 0;
+        animation: jps 0.7s ease-out forwards;
+      }
+      @keyframes jps {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--jx), var(--jy)) scale(0);
+        }
+      }
+
+      /* ══ FOOTER ══ */
+      .cft {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        margin-top: 2px;
+      }
+      .cft-l {
+        font-family: "JetBrains Mono";
+        font-size: 7px;
+        color: var(--text3);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .pw {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pt {
+        font-family: "JetBrains Mono";
+        font-size: 10px;
+        color: var(--text2);
+        font-weight: 600;
+      }
+      .pb {
+        width: 56px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .pfill {
+        height: 100%;
+        width: 0%;
+        border-radius: 2px;
+        transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background: linear-gradient(90deg, var(--gold-d), var(--gold));
+      }
+
+      /* ══ SCANNING OVERLAY ══ */
+      .scan-ov {
+        position: absolute;
+        inset: 0;
+        z-index: 9;
+        border-radius: 12px;
+        pointer-events: none;
+        display: none;
+      }
+      .scan-ov.on {
+        display: block;
+      }
+      .scan-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 3px;
+        top: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        box-shadow: 0 0 10px var(--gold);
+        opacity: 0;
+        animation: scanA 1.2s ease-in-out forwards;
+      }
+      @keyframes scanA {
+        0% {
+          top: 0;
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.7;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+      .scan-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: "JetBrains Mono";
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        opacity: 0;
+        animation: scanT 0.8s 0.2s ease-in-out forwards;
+      }
+      @keyframes scanT {
+        0% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* ══ AUTO BTN ══ */
+      .abtn {
+        width: 100%;
+        margin-top: 14px;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        font-family: "Outfit";
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #fff;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--violet-d), var(--electric));
+        box-shadow: 0 4px 20px rgba(124, 77, 255, 0.2);
+        opacity: 0;
+        animation: si 0.7s 0.7s forwards;
+        transform: translateY(10px);
+        transition: transform 0.2s;
+      }
+      .abtn:active {
+        transform: scale(0.97) !important;
+      }
+      .abtn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          105deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.15) 50%,
+          transparent 65%
+        );
+        animation: bsh 5s ease-in-out 3s infinite;
+      }
+      @keyframes bsh {
+        0% {
+          left: -100%;
+        }
+        30% {
+          left: 200%;
+        }
+        100% {
+          left: 200%;
+        }
+      }
+      .abtn:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .trust {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        padding: 18px 0 0;
+        opacity: 0;
+        animation: si 0.7s 0.85s forwards;
+        transform: translateY(8px);
+      }
+      .trust-i {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        font-weight: 500;
+        color: var(--text3);
+      }
+
+      .deb {
+        position: absolute;
+        z-index: 5;
+        pointer-events: none;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        opacity: 0.65;
+        animation: df 0.5s ease-out forwards;
+      }
+      @keyframes df {
+        to {
+          opacity: 0;
+          transform: translate(var(--dx), var(--dy)) scale(0);
+        }
+      }
+
+      /* ══ WIN OV ══ */
+      .wov {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      .wov.on {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .wov-bg {
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 3, 8, 0.92);
+        backdrop-filter: blur(20px);
+      }
+      #confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 201;
+        pointer-events: none;
+      }
+
+      .wov-c {
+        position: relative;
+        z-index: 202;
+        max-width: 370px;
+        width: 100%;
+        padding: 36px 24px 28px;
+        border-radius: 22px;
+        text-align: center;
+        background: linear-gradient(
+          178deg,
+          rgba(14, 16, 36, 0.97),
+          rgba(6, 7, 18, 0.99)
+        );
+        border: 1px solid rgba(255, 179, 0, 0.08);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.7),
+          0 0 80px rgba(255, 179, 0, 0.02);
+        transform: scale(0.75) translateY(40px);
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+      }
+      .wov.on .wov-c {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+      .wov-c::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: 20%;
+        right: 20%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      .wm {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .wm-c {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        background: rgba(255, 179, 0, 0.06);
+        border: 1px solid rgba(255, 179, 0, 0.15);
+        box-shadow: 0 0 24px rgba(255, 179, 0, 0.06);
+        opacity: 0;
+        animation: mp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .wm-c:nth-child(1) {
+        animation-delay: 0.8s;
+      }
+      .wm-c:nth-child(3) {
+        animation-delay: 1s;
+      }
+      .wm-c:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      @keyframes mp {
+        0% {
+          opacity: 0;
+          transform: scale(0) rotateY(180deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotateY(0);
+        }
+      }
+      .wm-dash {
+        width: 20px;
+        height: 2px;
+        border-radius: 1px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-l));
+        box-shadow: 0 0 6px rgba(255, 179, 0, 0.25);
+        opacity: 0;
+        animation: fu 0.3s forwards;
+      }
+      .wm-dash:nth-child(2) {
+        animation-delay: 0.95s;
+      }
+      .wm-dash:nth-child(4) {
+        animation-delay: 1.15s;
+      }
+      @keyframes fu {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .wl {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        background: linear-gradient(90deg, var(--violet-l), var(--electric-l));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0;
+        animation: fu 0.5s 1.4s forwards;
+        transform: translateY(6px);
+      }
+      .wa {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        font-weight: 900;
+        letter-spacing: -1px;
+        background: linear-gradient(
+          135deg,
+          var(--gold-ll),
+          var(--gold),
+          var(--gold-d)
+        );
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 4px;
+        opacity: 0;
+        animation: ai 0.8s 1.6s forwards;
+      }
+      @keyframes ai {
+        0% {
+          opacity: 0;
+          transform: scale(0.4);
+          filter: blur(12px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+      .wex {
+        font-size: 13px;
+        color: var(--text2);
+        margin-bottom: 22px;
+        opacity: 0;
+        animation: fu 0.5s 1.9s forwards;
+        transform: translateY(6px);
+      }
+      .wex strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .wtm {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 18px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text2);
+        margin-bottom: 16px;
+        opacity: 0;
+        animation: fu 0.5s 2.1s forwards;
+        transform: translateY(6px);
+      }
+      .wtm .cd {
+        font-variant-numeric: tabular-nums;
+        color: var(--gold);
+        font-weight: 700;
+        font-family: "JetBrains Mono";
+      }
+
+      .cta {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        font-family: "Outfit";
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--bg);
+        cursor: pointer;
+        background: linear-gradient(
+          135deg,
+          var(--gold-ll),
+          var(--gold),
+          var(--gold-d)
+        );
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        animation: fu 0.5s 2.3s forwards;
+        transform: translateY(6px);
+        transition: transform 0.2s;
+      }
+      .cta:active {
+        transform: scale(0.97) !important;
+      }
+      .cta.gl {
+        animation:
+          fu 0.5s 2.3s forwards,
+          cg 2.5s ease-in-out 3s infinite;
+      }
+      @keyframes cg {
+        0%,
+        100% {
+          box-shadow: 0 4px 18px rgba(255, 179, 0, 0.2);
+        }
+        50% {
+          box-shadow:
+            0 4px 44px rgba(255, 179, 0, 0.45),
+            0 0 60px rgba(255, 179, 0, 0.08);
+        }
+      }
+      .cta::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          105deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.28) 50%,
+          transparent 65%
+        );
+        animation: cs 4s ease-in-out 3.5s infinite;
+      }
+      @keyframes cs {
+        0% {
+          left: -100%;
+        }
+        40% {
+          left: 200%;
+        }
+        100% {
+          left: 200%;
+        }
+      }
+
+      .wdc {
+        font-size: 9px;
+        color: var(--text3);
+        line-height: 1.6;
+        margin-top: 14px;
+        opacity: 0;
+        animation: fu 0.5s 2.5s forwards;
+        transform: translateY(6px);
+      }
+      .wdc a {
+        color: var(--electric-l);
+        text-decoration: underline;
+        opacity: 0.7;
+      }
+
+      .flash {
+        position: fixed;
+        inset: 0;
+        z-index: 199;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(255, 179, 0, 0.15),
+          rgba(156, 39, 176, 0.06),
+          transparent 60%
+        );
+        opacity: 0;
+        animation: fb 0.8s ease-out forwards;
+      }
+      @keyframes fb {
+        0% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .cell.wg .cell-sym {
+        animation: wgp 1.2s ease-in-out infinite;
+      }
+      @keyframes wgp {
+        0%,
+        100% {
+          box-shadow: 0 0 10px rgba(255, 179, 0, 0.08);
+          border-color: rgba(255, 179, 0, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 32px rgba(255, 179, 0, 0.25);
+          border-color: rgba(255, 179, 0, 0.4);
+        }
+      }
+
+      @media (max-width: 340px) {
+        .rw-cells {
+          gap: 5px;
+        }
+        .card {
+          padding: 12px 8px 10px;
+        }
+      }
+      @media (min-width: 480px) {
+        .wrap {
+          max-width: 450px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="amb">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
+    <div class="noise"></div>
+
+    <div class="wrap">
+      <header class="hdr">
+        <div class="brand">
+          <div class="b-gem"></div>
+          <span class="b-txt"
+            ><span class="w">CIPHER</span><span class="a">CASINO</span></span
+          >
+          <span class="liv">LIVE</span>
+        </div>
+      </header>
+      <div class="ofl"><p>// EXCLUSIVE NEW PLAYER OFFER</p></div>
+      <section class="hero">
+        <h1>
+          <span class="ln">Scratch.</span>
+          <span class="ln"><span class="gv">Match a Row.</span></span>
+          <span class="ln"
+            ><span class="gg" data-t="Win Big.">Win Big.</span></span
+          >
+        </h1>
+        <p class="hero-sub">
+          Find <b class="hg">3 matching symbols in a row</b> to win
+          <b class="hv">£2,000 + 100 Free Spins</b>.
+        </p>
+      </section>
+      <div class="instr">✦ Scratch all panels — match a full row to win</div>
+
+      <div class="card-shell">
+        <div class="card">
+          <div class="card-pat"></div>
+          <div class="ct">
+            <div>
+              <div class="ct-brand">CIPHERCARD™</div>
+              <div class="ct-sn">SN: CC-2026-<span id="sn"></span></div>
+            </div>
+            <div>
+              <div class="ct-plab">TOP PRIZE</div>
+              <div class="ct-pval">£2,000</div>
+            </div>
+          </div>
+          <div class="card-rule">▸ MATCH 3 IN A ROW TO WIN ◂</div>
+          <div class="ga" id="ga"></div>
+          <div class="cft">
+            <div class="cft-l">SCRATCH & WIN | 18+ | T&CS APPLY</div>
+            <div class="pw">
+              <span class="pt" id="pt">0/9</span>
+              <div class="pb"><div class="pfill" id="pf"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="abtn" id="ab" onclick="autoGo()">
+        ✦ Reveal All — Auto Scratch ✦
+      </button>
+      <div class="trust">
+        <div class="trust-i"><span>🔒</span> SSL Secured</div>
+        <div class="trust-i"><span>⚡</span> Instant Bonus</div>
+        <div class="trust-i"><span>✅</span> Licensed</div>
+        <div class="trust-i"><span>💳</span> No Deposit</div>
+      </div>
+    </div>
+
+    <div class="wov" id="wov">
+      <div class="wov-bg"></div>
+      <canvas id="confetti"></canvas>
+      <div class="wov-c">
+        <div class="wm" id="wm"></div>
+        <div class="wl">3 Jackpots In A Row!</div>
+        <div class="wa">£2,000 Bonus</div>
+        <p class="wex">+ <strong>100 Free Spins</strong> — added on signup.</p>
+        <div class="wtm">
+          ⏳ Offer expires in <span class="cd" id="cd">09:59</span>
+        </div>
+        <a href="#register" class="cta gl">💎&ensp;Claim Your Bonus Now</a>
+        <p class="wdc">
+          18+ only. New UK players only. T&Cs apply. Bonus subject to wagering.
+          Visit
+          <a href="https://www.begambleaware.org" target="_blank" rel="noopener"
+            >BeGambleAware.org</a
+          >
+          for support.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const JP = "💎",
+        SYMS = ["🍒", "⭐", "🔔", "7️⃣", "🎰", "👑", "🃏", "💰"];
+      const THRESH = 0.36;
+      let rc = 0,
+        cells = [],
+        done = false,
+        wf = false,
+        wr = -1;
+
+      function build() {
+        wr = Math.floor(Math.random() * 3);
+        const grid = [[], [], []];
+        for (let r = 0; r < 3; r++) {
+          if (r === wr) grid[r] = [JP, JP, JP];
+          else {
+            const p = [...SYMS].sort(() => Math.random() - 0.5);
+            grid[r] = [p[0], p[1], p[2]];
+          }
+        }
+        const ga = document.getElementById("ga");
+        const colors = [
+          { dot: "var(--gold)", lab: "LINE A" },
+          { dot: "var(--violet-l)", lab: "LINE B" },
+          { dot: "var(--electric-l)", lab: "LINE C" },
+        ];
+
+        grid.forEach((row, ri) => {
+          const rw = document.createElement("div");
+          rw.className = "rw";
+          rw.dataset.r = ri;
+
+          const hdr = document.createElement("div");
+          hdr.className = "rw-hdr";
+          hdr.innerHTML = `<div class="rw-dot"></div><span class="rw-lab">${colors[ri].lab}</span><div class="rw-line"></div>`;
+          rw.appendChild(hdr);
+
+          const rc_ = document.createElement("div");
+          rc_.className = "rw-cells";
+
+          row.forEach((sym, ci) => {
+            const idx = ri * 3 + ci;
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.dataset.i = idx;
+            cell.dataset.r = ri;
+
+            const sd = document.createElement("div");
+            sd.className = "cell-sym";
+            sd.innerHTML =
+              sym +
+              '<span class="sl">' +
+              (sym === JP ? "JACKPOT" : "") +
+              "</span>";
+            cell.appendChild(sd);
+
+            const cv = document.createElement("canvas");
+            cell.appendChild(cv);
+            const sh = document.createElement("div");
+            sh.className = "shm";
+            sh.style.animationDelay = idx * 0.32 + "s";
+            cell.appendChild(sh);
+            const lb = document.createElement("div");
+            lb.className = "lb";
+            lb.innerHTML =
+              '<span class="lm">SCRATCH</span><span class="ls">◂ HERE ▸</span>';
+            cell.appendChild(lb);
+
+            rc_.appendChild(cell);
+            cells.push({ el: cell, cv, sym, rev: false, row: ri });
+          });
+
+          rw.appendChild(rc_);
+          ga.appendChild(rw);
+        });
+        requestAnimationFrame(() => cells.forEach((c) => initCv(c)));
+      }
+
+      function initCv(c) {
+        const cv = c.cv,
+          r = c.el.getBoundingClientRect(),
+          dp = devicePixelRatio || 1;
+        cv.width = r.width * dp;
+        cv.height = r.height * dp;
+        cv.style.width = r.width + "px";
+        cv.style.height = r.height + "px";
+        const x = cv.getContext("2d");
+        x.scale(dp, dp);
+        const w = r.width,
+          h = r.height;
+        const gr = x.createLinearGradient(0, 0, w, h);
+        gr.addColorStop(0, "#ced2de");
+        gr.addColorStop(0.15, "#aeb2c0");
+        gr.addColorStop(0.32, "#dadee8");
+        gr.addColorStop(0.48, "#a0a4b4");
+        gr.addColorStop(0.62, "#c6cad6");
+        gr.addColorStop(0.78, "#b2b6c4");
+        gr.addColorStop(1, "#bec2ce");
+        x.fillStyle = gr;
+        rR(x, 0, 0, w, h, 12);
+        x.fill();
+        x.globalAlpha = 0.045;
+        x.strokeStyle = "#556";
+        x.lineWidth = 0.5;
+        for (let i = -h; i < w + h; i += 5) {
+          x.beginPath();
+          x.moveTo(i, 0);
+          x.lineTo(i - h, h);
+          x.stroke();
+        }
+        x.globalAlpha = 1;
+
+        let dn = false;
+        const sc = (e) => {
+          if (c.rev || done) return;
+          const cr = cv.getBoundingClientRect(),
+            ts = e.touches || [e];
+          for (const t of ts) {
+            const px = (t.clientX - cr.left) * dp,
+              py = (t.clientY - cr.top) * dp;
+            x.globalCompositeOperation = "destination-out";
+            x.beginPath();
+            x.arc(px, py, 22 * dp, 0, Math.PI * 2);
+            x.fill();
+            x.globalCompositeOperation = "source-over";
+            if (Math.random() > 0.35)
+              deb(c.el, t.clientX - cr.left, t.clientY - cr.top);
+          }
+          c.el.classList.add("scr");
+          ck(c);
+        };
+        cv.addEventListener("mousedown", (e) => {
+          dn = true;
+          sc(e);
+        });
+        cv.addEventListener("mousemove", (e) => {
+          if (dn) sc(e);
+        });
+        cv.addEventListener("mouseup", () => {
+          dn = false;
+          c.el.classList.remove("scr");
+        });
+        cv.addEventListener("mouseleave", () => {
+          dn = false;
+          c.el.classList.remove("scr");
+        });
+        cv.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            sc(e);
+          },
+          { passive: false },
+        );
+        cv.addEventListener(
+          "touchmove",
+          (e) => {
+            e.preventDefault();
+            sc(e);
+          },
+          { passive: false },
+        );
+        cv.addEventListener("touchend", () => c.el.classList.remove("scr"));
+      }
+
+      function rR(x, a, b, w, h, r) {
+        x.beginPath();
+        x.moveTo(a + r, b);
+        x.lineTo(a + w - r, b);
+        x.quadraticCurveTo(a + w, b, a + w, b + r);
+        x.lineTo(a + w, b + h - r);
+        x.quadraticCurveTo(a + w, b + h, a + w - r, b + h);
+        x.lineTo(a + r, b + h);
+        x.quadraticCurveTo(a, b + h, a, b + h - r);
+        x.lineTo(a, b + r);
+        x.quadraticCurveTo(a, b, a + r, b);
+        x.closePath();
+      }
+
+      function deb(el, px, py) {
+        const d = document.createElement("div");
+        d.className = "deb";
+        d.style.left = px + "px";
+        d.style.top = py + "px";
+        const a = Math.random() * Math.PI * 2,
+          ds = 12 + Math.random() * 20;
+        d.style.setProperty("--dx", Math.cos(a) * ds + "px");
+        d.style.setProperty("--dy", Math.sin(a) * ds + "px");
+        d.style.background = ["#c4c8d4", "#9ca0ae", "#d0d4e0"][
+          Math.floor(Math.random() * 3)
+        ];
+        el.appendChild(d);
+        setTimeout(() => d.remove(), 550);
+      }
+
+      function ck(c) {
+        const x = c.cv.getContext("2d"),
+          d = x.getImageData(0, 0, c.cv.width, c.cv.height).data;
+        let t = 0;
+        for (let i = 3; i < d.length; i += 40) {
+          if (d[i] === 0) t++;
+        }
+        if (t / Math.ceil(d.length / 40) >= THRESH && !c.rev) reveal(c);
+      }
+
+      function reveal(c) {
+        if (c.rev) return;
+        c.rev = true;
+        rc++;
+        c.cv.style.transition = "opacity .3s";
+        c.cv.style.opacity = "0";
+        setTimeout(() => (c.cv.style.display = "none"), 300);
+        c.el.classList.add("rev");
+        if (c.sym === JP) {
+          c.el.classList.add("jp");
+          jpBurst(c.el);
+        }
+        updP();
+        if (rc === 9) setTimeout(winSeq, 400);
+      }
+
+      function jpBurst(el) {
+        for (let i = 0; i < 14; i++) {
+          const s = document.createElement("div");
+          s.className = "jp-spark";
+          const a = Math.random() * Math.PI * 2,
+            d = 25 + Math.random() * 35;
+          s.style.setProperty("--jx", Math.cos(a) * d + "px");
+          s.style.setProperty("--jy", Math.sin(a) * d + "px");
+          s.style.animationDelay = Math.random() * 0.15 + "s";
+          const burst = document.createElement("div");
+          burst.className = "jp-burst";
+          burst.appendChild(s);
+          el.appendChild(burst);
+          setTimeout(() => burst.remove(), 800);
+        }
+      }
+
+      function updP() {
+        document.getElementById("pt").textContent = rc + "/9";
+        document.getElementById("pf").style.width = (rc / 9) * 100 + "%";
+      }
+
+      /* ══ WIN SEQUENCE ══ */
+      function winSeq() {
+        if (wf) return;
+        done = true;
+        wf = true;
+
+        // 1) Scanning animation on card
+        const ga = document.getElementById("ga");
+        const so = document.createElement("div");
+        so.className = "scan-ov on";
+        so.innerHTML =
+          '<div class="scan-line"></div><div class="scan-text">CHECKING LINES...</div>';
+        ga.style.position = "relative";
+        ga.appendChild(so);
+
+        // 2) After scan, highlight winner
+        setTimeout(() => {
+          so.remove();
+
+          // Highlight winning cells
+          cells.forEach((c) => {
+            if (c.row === wr) c.el.classList.add("wg");
+          });
+
+          // Show golden beam through winning row
+          const rwEl = document.querySelector('.rw[data-r="' + wr + '"]');
+          const rwCells = rwEl.querySelector(".rw-cells");
+          const beam = document.createElement("div");
+          beam.className = "win-beam";
+          rwCells.appendChild(beam);
+          requestAnimationFrame(() => beam.classList.add("show"));
+
+          // Flash
+          const fl = document.createElement("div");
+          fl.className = "flash";
+          document.body.appendChild(fl);
+          setTimeout(() => fl.remove(), 900);
+
+          // Win overlay
+          setTimeout(() => {
+            const mc = document.getElementById("wm");
+            mc.innerHTML = "";
+            for (let i = 0; i < 3; i++) {
+              const d = document.createElement("div");
+              d.className = "wm-c";
+              d.textContent = JP;
+              mc.appendChild(d);
+              if (i < 2) {
+                const ln = document.createElement("div");
+                ln.className = "wm-dash";
+                mc.appendChild(ln);
+              }
+            }
+            document.getElementById("wov").classList.add("on");
+            confetti();
+            startCD();
+          }, 1000);
+        }, 1400);
+      }
+
+      function autoGo() {
+        if (done) return;
+        document.getElementById("ab").disabled = true;
+        let d = 0;
+        cells.forEach((c) => {
+          if (!c.rev) {
+            setTimeout(() => {
+              const cv = c.cv,
+                x = cv.getContext("2d"),
+                w = cv.width,
+                h = cv.height;
+              let st = 0;
+              const tot = 12;
+              const iv = setInterval(() => {
+                x.globalCompositeOperation = "destination-out";
+                const r = (st / tot) * Math.max(w, h) * 0.6;
+                x.beginPath();
+                x.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+                x.fill();
+                st++;
+                if (st >= tot) {
+                  clearInterval(iv);
+                  reveal(c);
+                }
+              }, 28);
+            }, d);
+            d += 160;
+          }
+        });
+      }
+
+      function confetti() {
+        const cv = document.getElementById("confetti"),
+          cx = cv.getContext("2d");
+        cv.width = innerWidth;
+        cv.height = innerHeight;
+        const P = [],
+          C = [
+            "#ffb300",
+            "#ffd54f",
+            "#a16800",
+            "#7c4dff",
+            "#b388ff",
+            "#ce93d8",
+            "#00e5ff",
+            "#fff",
+            "#ff5252",
+            "#69f0ae",
+          ];
+        for (let i = 0; i < 180; i++) {
+          P.push({
+            x: Math.random() * cv.width,
+            y: -10 - Math.random() * cv.height * 0.5,
+            w: 3 + Math.random() * 5,
+            h: 5 + Math.random() * 9,
+            c: C[Math.floor(Math.random() * C.length)],
+            vy: 1.5 + Math.random() * 3,
+            vx: (Math.random() - 0.5) * 2.5,
+            r: Math.random() * 360,
+            rs: (Math.random() - 0.5) * 10,
+            o: 1,
+            ph: Math.random() * Math.PI * 2,
+            wb: 0.4 + Math.random() * 1.2,
+          });
+        }
+        let f = 0;
+        const mx = 350;
+        !(function draw() {
+          if (f > mx) {
+            cx.clearRect(0, 0, cv.width, cv.height);
+            return;
+          }
+          f++;
+          cx.clearRect(0, 0, cv.width, cv.height);
+          P.forEach((p) => {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.ph + f * 0.02) * p.wb;
+            p.r += p.rs;
+            if (f > mx * 0.7) p.o = Math.max(0, p.o - 0.012);
+            cx.save();
+            cx.translate(p.x, p.y);
+            cx.rotate((p.r * Math.PI) / 180);
+            cx.globalAlpha = p.o;
+            cx.fillStyle = p.c;
+            cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            cx.restore();
+          });
+          requestAnimationFrame(draw);
+        })();
+      }
+
+      function startCD() {
+        let t = 599;
+        const el = document.getElementById("cd");
+        !(function u() {
+          const m = Math.floor(t / 60),
+            s = t % 60;
+          el.textContent =
+            String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+          if (t > 0) {
+            t--;
+            setTimeout(u, 1e3);
+          }
+        })();
+      }
+
+      document.getElementById("sn").textContent = String(
+        Math.floor(Math.random() * 9e6 + 1e6),
+      );
+      build();
+      addEventListener("resize", () => {
+        const c = document.getElementById("confetti");
+        if (c) {
+          c.width = innerWidth;
+          c.height = innerHeight;
+        }
+      });
+    </script>
+  </body>
+</html>
